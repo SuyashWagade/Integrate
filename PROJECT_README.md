@@ -1,8 +1,6 @@
-# FlowForge - Visual Pipeline Builder
+# Integrate - Visual Pipeline Builder
 
-A production-ready visual pipeline builder built with React Flow, Zustand, and Express. Create, visualize, and analyze complex data pipelines with an intuitive drag-and-drop interface.
-
-![FlowForge](https://img.shields.io/badge/FlowForge-Pipeline%20Builder-667eea?style=for-the-badge)
+A production-ready visual pipeline builder built with React Flow, Zustand, and FastAPI. Create, visualize, and analyze complex data pipelines with an intuitive drag-and-drop interface.
 
 ## ✨ Features
 
@@ -12,46 +10,65 @@ A production-ready visual pipeline builder built with React Flow, Zustand, and E
 - **DAG Validation**: Automatically checks if your pipeline is a valid Directed Acyclic Graph
 - **Real-time Analysis**: Get instant feedback on pipeline structure and statistics
 - **Production-Ready UI**: Beautiful, modern interface with smooth animations
-- **Backend Integration**: Full-stack solution with Express API
+- **Backend Integration**: Full-stack solution with FastAPI backend
 
 ## 🚀 Quick Start
 
 ### Prerequisites
 
-- Node.js 18+ and npm
+- **Node.js 18+** and npm (for frontend)
+- **Python 3.8+** and pip (for backend)
 
-### Installation
+### Quick Start (Recommended)
 
-1. **Install backend dependencies:**
-   ```bash
-   cd backend
-   npm install
-   ```
+**Start both services with one command:**
+```bash
+./start-all.sh
+```
 
-2. **Install frontend dependencies:**
-   ```bash
-   cd frontend/vector-shift
-   npm install
-   ```
+Then open: `http://localhost:5173`
 
-### Running the Application
+### Manual Setup
 
-1. **Start the backend server** (in one terminal):
-   ```bash
-   cd backend
-   npm start
-   ```
-   Backend will run on `http://localhost:3001`
+**1. Install Backend Dependencies:**
+```bash
+cd backend
+pip install -r requirements.txt
+# Or: pip install --user -r requirements.txt
+```
 
-2. **Start the frontend dev server** (in another terminal):
-   ```bash
-   cd frontend/vector-shift
-   npm run dev
-   ```
-   Frontend will run on `http://localhost:5173`
+**2. Install Frontend Dependencies:**
+```bash
+cd frontend/vector-shift
+npm install
+```
 
-3. **Open your browser:**
-   Navigate to `http://localhost:5173`
+**3. Start Services:**
+
+**Terminal 1 - Backend:**
+```bash
+cd backend
+python3 main.py
+```
+Backend runs on: `http://localhost:3001`
+
+**Terminal 2 - Frontend:**
+```bash
+cd frontend/vector-shift
+npm run dev
+```
+Frontend runs on: `http://localhost:5173`
+
+**4. Open Browser:**
+Navigate to `http://localhost:5173`
+
+### Stop Services
+
+```bash
+./stop-all.sh
+```
+
+Or press `Ctrl+C` in each terminal.
 
 ## 📊 API Endpoints
 
@@ -72,10 +89,7 @@ Analyzes a pipeline structure and returns statistics.
 {
   "num_nodes": 5,
   "num_edges": 4,
-  "is_dag": true,
-  "node_types": {...},
-  "disconnected_nodes": 0,
-  "message": "Pipeline is valid (DAG structure)"
+  "is_dag": true
 }
 ```
 
@@ -97,5 +111,11 @@ Analyzes a pipeline structure and returns statistics.
 
 ---
 
-**FlowForge** - Build pipelines visually, analyze instantly.
+## 📖 Documentation
+
+For detailed setup and troubleshooting, see:
+- **[START.md](START.md)** - Complete startup guide with troubleshooting
+- **[backend/README.md](backend/README.md)** - Backend API documentation
+
+**Integrate** - Build pipelines visually, analyze instantly.
 

@@ -1,18 +1,16 @@
 import React, { useCallback, useMemo, useState } from "react";
 import ReactFlow, { applyNodeChanges, applyEdgeChanges } from "reactflow";
-import { motion } from "framer-motion";
 import "reactflow/dist/style.css";
 import "./styles/nodes.css";
 
 import { useStore } from "./store/useStore";
 import { nodeTypes as importedNodeTypes } from "./constants/nodeTypes";
 import TopBar from "./components/TopBar";
-import AnimatedBackground from "./components/AnimatedBackground";
 import PipelineAnalysisModal from "./components/PipelineAnalysisModal";
 
 /**
- * FlowForge - Visual Pipeline Builder
- * Main App component with production-ready UI
+ * Integrate - Visual Pipeline Builder
+ * Main App component with clean SaaS-style UI
  */
 export default function App() {
   const nodes = useStore((state) => state.nodes);
@@ -88,35 +86,19 @@ export default function App() {
   };
 
   return (
-    <motion.div
-      className="app-container"
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      transition={{ duration: 0.5 }}
-    >
+    <div className="app-container">
       <TopBar onSubmitPipeline={handleSubmitPipeline} isLoading={isLoading} />
       
       <div className="flow-container">
-        {/* Animated Background */}
-        <AnimatedBackground />
-
-        {/* React Flow Canvas */}
-        <motion.div
-          className="react-flow-wrapper"
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.2 }}
-        >
-          <ReactFlow
-            nodes={nodes}
-            edges={edges}
-            onNodesChange={onNodesChange}
-            onEdgesChange={onEdgesChange}
-            nodeTypes={nodeTypes}
-            fitView
-            className="react-flow-container"
-          />
-        </motion.div>
+        <ReactFlow
+          nodes={nodes}
+          edges={edges}
+          onNodesChange={onNodesChange}
+          onEdgesChange={onEdgesChange}
+          nodeTypes={nodeTypes}
+          fitView
+          className="react-flow-container"
+        />
       </div>
 
       {/* Pipeline Analysis Modal */}
@@ -125,6 +107,6 @@ export default function App() {
         onClose={() => setIsModalOpen(false)}
         data={analysisData}
       />
-    </motion.div>
+    </div>
   );
 }

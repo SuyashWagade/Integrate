@@ -1,5 +1,4 @@
 import React, { useState, useRef, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
 import "./TopBar.css";
 import { useStore } from "../store/useStore";
 import { nodeTypes } from "../constants/nodeTypes";
@@ -60,78 +59,51 @@ export default function TopBar({ onSubmitPipeline, isLoading }) {
   return (
     <div className="top-bar">
       <div className="top-bar-content">
-        <h1 className="top-bar-title">VectorShift Pipeline Builder</h1>
+        <h1 className="top-bar-title">Integrate</h1>
 
         <div className="top-bar-actions">
           {/* Add Node Dropdown */}
           <div className="dropdown-container" ref={dropdownRef}>
-            <motion.button
+            <button
               className="add-node-button"
               onClick={() => setIsDropdownOpen(!isDropdownOpen)}
-              whileHover={{ scale: 1.02 }}
-              whileTap={{ scale: 0.98 }}
             >
               Add Node
-              <motion.span
-                className="dropdown-arrow"
-                animate={{ rotate: isDropdownOpen ? 180 : 0 }}
-                transition={{ duration: 0.2 }}
-              >
+              <span className={`dropdown-arrow ${isDropdownOpen ? "open" : ""}`}>
                 ▼
-              </motion.span>
-            </motion.button>
+              </span>
+            </button>
 
-            <AnimatePresence>
-              {isDropdownOpen && (
-                <motion.div
-                  className="dropdown-menu"
-                  initial={{ opacity: 0, y: -10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -10 }}
-                  transition={{ duration: 0.2 }}
-                >
-                  {Object.entries(nodeLabels).map(([type, label]) => (
-                    <motion.button
-                      key={type}
-                      className="dropdown-item"
-                      onClick={() => handleAddNode(type)}
-                      whileHover={{ x: 4, backgroundColor: "#f7fafc" }}
-                      whileTap={{ scale: 0.98 }}
-                    >
-                      {label}
-                    </motion.button>
-                  ))}
-                </motion.div>
-              )}
-            </AnimatePresence>
+            {isDropdownOpen && (
+              <div className="dropdown-menu">
+                {Object.entries(nodeLabels).map(([type, label]) => (
+                  <button
+                    key={type}
+                    className="dropdown-item"
+                    onClick={() => handleAddNode(type)}
+                  >
+                    {label}
+                  </button>
+                ))}
+              </div>
+            )}
           </div>
 
           {/* Submit Pipeline Button */}
-          <motion.button
-            className="submit-pipeline-button"
+          <button
+            className={`submit-pipeline-button ${isLoading ? "loading" : ""}`}
             onClick={onSubmitPipeline}
             disabled={isLoading || nodes.length === 0}
-            whileHover={{ scale: 1.02 }}
-            whileTap={{ scale: 0.98 }}
-            animate={{
-              boxShadow: isLoading
-                ? "0 0 20px rgba(102, 126, 234, 0.5)"
-                : "0 4px 12px rgba(102, 126, 234, 0.3)",
-            }}
           >
             {isLoading ? (
               <>
-                <motion.span
-                  className="button-spinner"
-                  animate={{ rotate: 360 }}
-                  transition={{ duration: 1, repeat: Infinity, ease: "linear" }}
-                />
+                <span className="button-spinner" />
                 Analyzing...
               </>
             ) : (
               "Submit Pipeline"
             )}
-          </motion.button>
+          </button>
         </div>
       </div>
     </div>
